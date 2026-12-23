@@ -1,23 +1,21 @@
-> AI-generated content (AI slop). This material was created by artificial intelligence, may contain errors, and does not constitute official project documentation.
-
 # Project Trees
 
 ## Source tree
 
 ```text
 meow-de/
-├── configs/
-│   ├── profiles/
-│   │   └── frc3nd/
+├── configs/                    # proposed configuration
+│   ├── profiles/               # profiles settings (do not contain theme settings. detailed information will appear later)
+│   │   └── frc3nd/             # profile name
 │   │       ├── core.json       # core settings for this profile
 │   │       └── module.json     # profile manifest
-│   └── themes/
-│       └── frc3nd.default/
+│   └── themes/                 # themes settings
+│       └── frc3nd.default/     # theme name
 │           └── module.json     # theme manifest
 ├── core/                       # desktop environment core
 │   └── .gitkeep
-├── docs/
-│   └── trees.md                # this file
+├── docs/                       # documentation
+│   └── trees.md             <- # Project Trees
 ├── modules/                    # desktop modules
 │   └── .gitkeep
 ├── packaging/                  # distribution package recipes
