@@ -19,6 +19,10 @@ distribution, window manager, toolkit, or programming language.
 
 Currently in early development.
 
+## Installation
+
+Coming soon.
+
 ## License
 
 Licensed under the [Mozilla Public License 2.0 (MPL-2.0)](license).
