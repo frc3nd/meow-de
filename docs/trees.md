@@ -1,21 +1,42 @@
+> AI-generated content (AI slop). This material was created by artificial intelligence, may contain errors, and does not constitute official project documentation.
+
 # Project Trees
 
 ## Source tree
 
+```text
 meow-de/
-├── docs/               # contributor documentation
-│   └── trees.md        # this file
-├── notes/              # project notes
-│   └── ai/             # project memory for AI
-│       ├── readme.md   # memory navigation rules
-│       ├── index.md    # overview and index
-│       └── trees.md    # source, deployment and process trees
-├── .ai-changes         # record of files AI has worked with
-├── .gitignore          # git ignore rules
-├── contributing.md     # placeholder for contribution rules
-├── license             # license placeholder
-└── readme.md           # project working rules
+├── configs/
+│   ├── profiles/
+│   │   └── frc3nd/
+│   │       ├── core.json       # core settings for this profile
+│   │       └── module.json     # profile manifest
+│   └── themes/
+│       └── frc3nd.default/
+│           └── module.json     # theme manifest
+├── core/                       # desktop environment core
+│   └── .gitkeep
+├── docs/
+│   └── trees.md                # this file
+├── modules/                    # desktop modules
+│   └── .gitkeep
+├── packaging/                  # distribution package recipes
+│   └── .gitkeep
+├── .ai-changes                 # record of AI file operations
+├── .gitignore                  # Git exclusion rules
+├── contributing.md             # contribution policy
+├── install.sh                  # installation script
+├── license                     # Mozilla Public License 2.0
+└── readme.md                   # project overview and goals
+```
+
+`install.sh` and the JSON files are empty placeholders. Each `.gitkeep`
+preserves an otherwise empty directory in Git.
 
 ## Process tree
 
-## Deployment treeы
+No runtime processes have been implemented yet.
+
+## Deployment tree
+
+The installer does not deploy any files yet.
