@@ -2,21 +2,33 @@
 2026-12-24T00:41:21+03:00 create, read, commit .gitignore
 2026-12-22T22:01:27+03:00 create, read, commit contributing.md
 2026-12-22T22:01:27+03:00 create, read, modify, commit license
-2026-12-22T23:52:08+03:00 create, read notes/ai/readme.md
-2026-12-24T00:44:48+03:00 create, read, modify notes/ai/index.md
-2026-12-24T00:11:19+03:00 create, read, modify, delete notes/ai/installation.md
-2026-12-23T22:03:34+03:00 create notes/ai/layout.md
-2026-12-24T00:41:01+03:00 create, read, modify notes/ai/trees.md
-2026-12-23T00:35:24+03:00 create, modify notes/ai/architecture.md
-2026-12-23T23:23:20+03:00 create, read, modify notes/ai/dependencies.md
-2026-12-23T22:00:20+03:00 create, read, modify notes/ai/manifest.md
+2026-12-24T03:12:29+03:00 create, read notes/ai/readme.md
+2026-12-24T05:09:14+03:00 create, read, modify notes/ai/index.md
+2026-12-24T03:12:29+03:00 create, read, modify, delete notes/ai/installation.md
+2026-12-24T03:12:29+03:00 create, read, modify notes/ai/layout.md
+2026-12-24T05:08:49+03:00 create, read, modify notes/ai/trees.md
+2026-12-24T04:10:21+03:00 create, read, modify notes/ai/architecture.md
+2026-12-24T05:03:49+03:00 create, read, modify notes/ai/dependencies.md
+2026-12-24T04:31:51+03:00 create, read, modify notes/ai/manifest.md
+2026-12-24T03:12:29+03:00 create, read notes/ai/runtime.md
 2026-12-24T00:11:03+03:00 read, modify notes/установщик.md
-2026-12-24T00:40:34+03:00 read notes/commits.md
+2026-12-24T05:09:03+03:00 read notes/commits.md
 2026-12-24T00:56:37+03:00 read, modify, commit docs/trees.md
 2026-12-24T00:41:21+03:00 create, modify, commit core/.gitkeep
-2026-12-24T00:41:21+03:00 create, modify, commit modules/.gitkeep
+2026-12-24T05:09:24+03:00 create, modify, commit modules/.gitkeep
 2026-12-24T00:41:21+03:00 create, modify, commit packaging/.gitkeep
 2026-12-24T00:44:39+03:00 commit configs/profiles/frc3nd/core.json
-2026-12-24T00:44:39+03:00 commit configs/profiles/frc3nd/module.json
-2026-12-24T00:44:39+03:00 commit configs/themes/frc3nd.default/module.json
+2026-12-24T01:46:53+03:00 commit, read configs/profiles/frc3nd/module.json
+2026-12-24T01:46:53+03:00 commit, read configs/themes/frc3nd.default/module.json
 2026-12-24T00:44:39+03:00 commit install.sh
+2026-12-24T05:09:24+03:00 read, commit modules/frc3nd.example-module/module.json
+2026-12-24T05:09:24+03:00 read, modify, commit modules/frc3nd.example-module/readme.md
+2026-12-24T05:09:24+03:00 read, modify, commit modules/frc3nd.dependency-provider/module.json
+2026-12-24T05:09:24+03:00 read, commit modules/frc3nd.dependency-provider/readme.md
+2026-12-24T05:09:24+03:00 create, commit modules/frc3nd.dependency-provider/.gitignore
+2026-12-24T05:09:24+03:00 create, read, commit modules/frc3nd.dependency-provider/Cargo.toml
+2026-12-24T05:09:24+03:00 create, commit modules/frc3nd.dependency-provider/Cargo.lock
+2026-12-24T05:09:24+03:00 create, read, modify, delete, commit modules/frc3nd.dependency-provider/src/main.rs
+2026-12-24T04:20:00+03:00 create, read, modify modules/frc3nd.dependency-provider/main
+2026-12-24T05:09:24+03:00 create, modify, commit modules/frc3nd.dependency-provider/src/core.rs
+2026-12-24T05:09:24+03:00 create, modify, commit modules/frc3nd.dependency-provider/src/distribution.rs
