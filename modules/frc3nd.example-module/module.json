@@ -1,0 +1,41 @@
+{
+    "id": "frc3nd.example-module",
+    "name": "Example",
+    "description": "Simple example module.",
+
+    "version": {"core": "0.0.1", "module": "0.0.1"},
+
+    "authors": {
+        "main": ["frc3nd"],
+        "contributors": []
+    },
+
+    "license": "inherit",
+
+    "distributions": [],
+
+    "window_managers": {
+        "x11": [],
+        "wayland": []
+    },
+
+    "entry": {},
+
+    "dependencies": {
+        "modules": {
+            "required": [],
+            "optional": [],
+            "conflicts": []
+        },
+        "packages": []
+    },
+
+    "config": {
+        "profile": {},
+        "theme": {}
+    },
+
+    "resources": {},
+
+    "permissions": []
+}
