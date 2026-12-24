@@ -1,0 +1,43 @@
+{
+    "id": "frc3nd.dependency-provider",
+    "name": "Dependency provider",
+    "description": "Checks system dependencies and prepares pacman installation commands.",
+
+    "version": {"core": "0.0.1", "module": "0.0.1"},
+
+    "authors": {
+        "main": ["frc3nd"],
+        "contributors": []
+    },
+
+    "license": "inherit",
+
+    "supported": {
+        "distributions": ["arch"],
+        "family":[],
+        "window_managers": {
+        "x11": [],
+        "wayland": ["driftwm"]
+        }
+    },
+
+    "main": "./main",
+
+    "dependencies": {
+        "modules": {
+            "required": [],
+            "optional": [],
+            "conflicts": []
+        },
+        "packages": []
+    },
+
+    "config": {
+        "profile": {},
+        "theme": {}
+    },
+
+    "resources": {},
+
+    "permissions": []
+}
