@@ -12,12 +12,12 @@
 
     "license": "inherit",
 
-    "supported": {
-        "distributions": ["arch"],
-        "family":[],
+    "support": {
+        "distributions": ["cachyos"],
+        "families": ["arch"],
         "window_managers": {
-        "x11": [],
-        "wayland": ["driftwm"]
+            "x11": [],
+            "wayland": ["driftwm"]
         }
     },
 
