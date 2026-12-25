@@ -8,6 +8,7 @@
   </pre> -->
   <img src="./assets/logo.svg" alt="meow-de" width="540">
   <p><b><i>Simplicity without sacrificing freedom.</i></b></p>
+
   <a href="./docs"><img src="./assets/buttons/docs.svg" alt="Docs"></a>
   <a href="https://dev.frc3nd.xyz/"><img src="./assets/buttons/site.svg" alt="Website"></a>
   <a href="https://dev.frc3nd.xyz/donate/"><img src="./assets/buttons/donate.svg" alt="Donate"></a>
