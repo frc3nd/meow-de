@@ -1,6 +1,14 @@
-# meow-de
-
-**Simplicity without sacrificing freedom.**
+<div align="center">
+  <!-- <pre>
+                                          █▄      
+   ▄                                      ██      
+   ███▄███▄ ▄█▀█▄ ▄███▄▀█▄ █▄ ██▀      ▄████ ▄█▀█▄
+   ██ ██ ██ ██▄█▀ ██ ██ ██▄██▄██  ▀▀▀▀ ██ ██ ██▄█▀
+  ▄██ ██ ▀█▄▀█▄▄▄▄▀███▀  ▀██▀██▀      ▄█▀███▄▀█▄▄▄ 
+  </pre> -->
+  <img src="./assets/logo.svg" alt="meow-de" width="540">
+  <p><b><i>Simplicity without sacrificing freedom.</i></b></p>
+</div>
 
 ## About
 
