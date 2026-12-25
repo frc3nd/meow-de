@@ -8,6 +8,14 @@
   </pre> -->
   <img src="./assets/logo.svg" alt="meow-de" width="540">
   <p><b><i>Simplicity without sacrificing freedom.</i></b></p>
+  <a href="./docs"><img src="./assets/buttons/docs.svg" alt="Docs"></a>
+  <a href="https://dev.frc3nd.xyz/"><img src="./assets/buttons/site.svg" alt="Website"></a>
+  <a href="https://dev.frc3nd.xyz/donate/"><img src="./assets/buttons/donate.svg" alt="Donate"></a>
+  <br>
+  <a href="https://dev.frc3nd.xyz/projects/meow-de/"><img src="./assets/buttons/download.svg" alt="Download"></a>
+  <a href="https://dev.frc3nd.xyz/projects/meow-de/module-store/"><img src="./assets/buttons/modules.svg" alt="Modules"></a>
+  <a href="https://dev.frc3nd.xyz/projects/meow-de/config-store/"><img src="./assets/buttons/configs.svg" alt="Configs"></a>
+  <a href="./docs/roadmap.md"><img src="./assets/buttons/roadmap.svg" alt="Roadmap"></a>
 </div>
 
 ## About
