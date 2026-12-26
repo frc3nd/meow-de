@@ -39,7 +39,6 @@
     },
 
     "resources": {
-
         "cpu": "",
         "memory": "",
         "swap": "",
