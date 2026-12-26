@@ -5,21 +5,19 @@
 
     "version": {"core": "0.0.1", "module": "0.0.1"},
 
-    "authors": {
-        "main": ["frc3nd"],
-        "contributors": []
+    "people": {
+        "authors": ["frc3nd"],
+        "maintainers": ["frc3nd", "yonomie"]
     },
 
     "license": "inherit",
 
-    "distributions": [],
-
-    "window_managers": {
-        "x11": [],
-        "wayland": []
+    "compatibility": {
+        "distro_family": ["arch"],
+        "wm": ["driftwm"]
     },
 
-    "entry": {},
+    "main": "./main",
 
     "dependencies": {
         "modules": {
@@ -35,7 +33,21 @@
         "theme": {}
     },
 
-    "resources": {},
+    "resources": {
 
-    "permissions": []
+        "cpu": "",
+        "memory": "",
+        "swap": "",
+        "gpu": "",
+        "vram": "",
+        "disk": "",
+        "disk_read": "",
+        "disk_write": "",
+        "network_rx": "",
+        "network_tx": "",
+        "tasks": "",
+        "file_descriptors": ""
+    },
+
+    "permissions": {}
 }
