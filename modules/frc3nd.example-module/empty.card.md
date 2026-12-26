@@ -53,7 +53,6 @@
         "file_descriptors": ""
     },
 
-    "permissions": {}
+    "permissions": []
 }
-
 ```
