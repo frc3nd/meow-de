@@ -27,8 +27,6 @@ The example below describes the supported fields, their possible values, and wha
 
 ```jsonc
 {
-// mandatory variables
-
     "id": "",                                       // Unique module ID in the form <namespace>.<module-name>.
     "name": "",                                     // Human-readable module name.
     "description": "",                              // What the module does.
@@ -52,8 +50,6 @@ The example below describes the supported fields, their possible values, and wha
     },
 
     "main": "",                                     // Main executable or script managed by the core.
-
-// optional variables
 
     "dependencies": {
         "modules": {
@@ -84,6 +80,6 @@ The example below describes the supported fields, their possible values, and wha
         "file_descriptors": ""                      // Number of open file descriptors per process.
     },
 
-    "permissions": {}                               // Permissions.
+    "permissions": []                               // Permissions.
 }
 ```
