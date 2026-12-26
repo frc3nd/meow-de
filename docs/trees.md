@@ -4,32 +4,50 @@
 
 ```text
 meow-de/
-├── configs/                    # proposed configuration
-│   ├── profiles/               # profiles settings (do not contain theme settings. detailed information will appear later)
-│   │   └── frc3nd/             # profile name
-│   │       ├── core.json       # core settings for this profile
-│   │       └── module.json     # profile manifest
-│   └── themes/                 # themes settings
-│       └── frc3nd.default/     # theme name
-│           └── module.json     # theme manifest
-├── core/                       # desktop environment core
+├── assets/                              # artwork for the project
+│   ├── logo.svg
+│   ├── community.svg
+│   ├── configs.svg
+│   ├── docs.svg
+│   ├── download.svg
+│   ├── modules.svg
+│   ├── roadmap.svg
+│   ├── site.svg
+│   └── support.svg
+├── configs/                             # proposed configuration layout
+│   ├── profiles/                        # profile settings, separate from themes
+│   │   └── frc3nd/
+│   │       ├── core.json
+│   │       └── module.json
+│   └── themes/                          # appearance settings
+│       └── frc3nd.default/
+│           └── module.json
+├── core/                                # reserved for the meow-de core
 │   └── .gitkeep
-├── docs/                       # documentation
-│   └── trees.md             <- # Project Trees
-├── modules/                    # desktop modules
+├── docs/
+│   └── trees.md                         # this file
+├── modules/
+│   ├── frc3nd.dependency-provider/      # rust prototype module
+│   │   ├── .gitignore
+│   │   ├── Cargo.lock
+│   │   ├── Cargo.toml
+│   │   ├── module.json
+│   │   ├── readme.md
+│   │   └── src/
+│   │       ├── core.rs
+│   │       ├── distribution.rs
+│   │       └── main.rs
+│   └── frc3nd.example-module/           # unfinished module example
+│       ├── module.json                  # module-card
+│       └── readme.md                    # module readme
+├── packaging/                           # reserved for distribution package recipes
 │   └── .gitkeep
-├── packaging/                  # distribution package recipes
-│   └── .gitkeep
-├── .ai-changes                 # record of AI file operations
-├── .gitignore                  # Git exclusion rules
-├── contributing.md             # contribution policy
-├── install.sh                  # installation script
-├── license                     # Mozilla Public License 2.0
-└── readme.md                   # project overview and goals
+├── .gitignore
+├── contributing.md
+├── install.sh                           # installer placeholder
+├── license
+└── readme.md
 ```
-
-`install.sh` and the JSON files are empty placeholders. Each `.gitkeep`
-preserves an otherwise empty directory in Git.
 
 ## Process tree
 
