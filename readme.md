@@ -6,7 +6,7 @@
    ██ ██ ██ ██▄█▀ ██ ██ ██▄██▄██  ▀▀▀▀ ██ ██ ██▄█▀
   ▄██ ██ ▀█▄▀█▄▄▄▄▀███▀  ▀██▀██▀      ▄█▀███▄▀█▄▄▄ 
   </pre> -->
-  <img src="./assets/logo.svg" alt="meow-de" width="540">
+  <img src="./assets/logo.svg" alt="meow-de" width="480">
   <p><b><i>Simplicity without sacrificing freedom.</i></b></p>
 
   <a href="./docs"><img src="./assets/docs.svg" alt="Docs"></a>
