@@ -10,13 +10,8 @@
   <p><b><i>Simplicity without sacrificing freedom.</i></b></p>
 
   <a href="./docs"><img src="./assets/docs.svg" alt="Docs"></a>
-  <a href="https://dev.frc3nd.xyz/"><img src="./assets/site.svg" alt="Website"></a>
-  <a href="https://dev.frc3nd.xyz/donate/"><img src="./assets/support.svg" alt="Support"></a>
-  <br>
-  <a href="https://dev.frc3nd.xyz/projects/meow-de/"><img src="./assets/download.svg" alt="Download"></a>
-  <a href="https://dev.frc3nd.xyz/projects/meow-de/module-store/"><img src="./assets/modules.svg" alt="Modules"></a>
-  <a href="https://dev.frc3nd.xyz/projects/meow-de/config-store/"><img src="./assets/configs.svg" alt="Configs"></a>
-  <a href="./docs/roadmap.md"><img src="./assets/roadmap.svg" alt="Roadmap"></a>
+  <a href="https://dev.frc3nd.xyz/donate/"><img src="./assets/support.svg" alt="Donate"></a>
+  <a href="https://dev.frc3nd.xyz/"><img src="./assets/site.svg" alt="Site"></a>
 </div>
 
 ## About
