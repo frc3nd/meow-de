@@ -10,8 +10,8 @@
   <p><b><i>Simplicity without sacrificing freedom.</i></b></p>
 
   <a href="./docs"><img src="./assets/docs.svg" alt="Docs"></a>
-  <a href="https://dev.frc3nd.xyz/donate/"><img src="./assets/support.svg" alt="Donate"></a>
-  <a href="https://dev.frc3nd.xyz/"><img src="./assets/site.svg" alt="Site"></a>
+  <a href="https://dev.frc3nd.xyz/donate/"><img src="./assets/donate.svg" alt="Donate"></a>
+  <a href="https://dev.frc3nd.xyz/projects/meow-de"><img src="./assets/site.svg" alt="Site"></a>
 </div>
 
 ## About
