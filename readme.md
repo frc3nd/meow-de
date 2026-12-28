@@ -1,3 +1,5 @@
+> disclaimer: ai slop. this content was generated entirely by artificial intelligence and is not considered reviewed or approved by the developer until this notice is removed.
+
 <div align="center">
   <!-- <pre>
                                           █▄      
@@ -25,6 +27,25 @@ meow-de does not impose a specific desktop environment, window manager, appearan
 > [!WARNING]
 > meow-de is an experimental project developed with the assistance of artificial intelligence and is currently in its early stages of development. No releases are available yet, and the project is not ready for general use. Its architecture, APIs, and functionality may change significantly.
 
+## Compatibility
+
+| Category | Name |
+| --- | --- |
+| Distribution | Arch Linux, Omarchy |
+| Distribution family | Arch Linux |
+| Desktop environment | — |
+| Window manager | driftwm, Hyprland |
+| Architecture | `x86_64` |
+
+## Philosophy
+
+- Freedom of choice and implementation.
+- A minimal and independent core.
+- Integration of existing software rather than mandatory replacement.
+- No imposed components or technologies.
+- Linux accessibility for users of all experience levels.
+- Maximum customization without unnecessary complexity.
+
 ## Architecture
 
 At the heart of meow-de is a minimal core written in Rust. It is responsible for module management, communication, dependency management, and logging.
@@ -38,15 +59,6 @@ A module can be practically anything: a standalone application, a system utility
 Developers are free to choose their programming languages, technologies, and internal architecture. Modules can interact with each other, expose their own APIs, declare required and optional dependencies, and run within other modules.
 
 The only fundamental requirement is compatibility with the core and adherence to the project's philosophy.
-
-## Philosophy
-
-- Freedom of choice and implementation.
-- A minimal and independent core.
-- Integration of existing software rather than mandatory replacement.
-- No imposed components or technologies.
-- Linux accessibility for users of all experience levels.
-- Maximum customization without unnecessary complexity.
 
 ## Installation
 
