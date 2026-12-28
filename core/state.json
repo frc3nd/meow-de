@@ -1,0 +1,22 @@
+{
+    "profile": "frc3nd",
+    "paths": {
+        "modules": ["./modules", "default"],
+        "configs": ["./configs", "default"],
+        "logs": ["./logs", "default"]
+    },
+    "module_id": {
+        "frc3nd.dependency-provider": {
+            "path": "./modules/frc3nd.dependency-provider",
+            "version": "0.0.1",
+            "status": "inactive",
+            "pid": null
+        },
+        "frc3nd.example-module": {
+            "path": "./modules/frc3nd.example-module",
+            "version": "0.0.1",
+            "status": "inactive",
+            "pid": null
+        }
+    }
+}

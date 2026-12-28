@@ -1,24 +1,20 @@
 {
     "id": "frc3nd.dependency-provider",
     "name": "Dependency provider",
-    "description": "Checks system dependencies and prepares pacman installation commands.",
+    "description": "Checks system dependencies or modules and prepares commands for installation via pacman.",
 
     "version": {"core": "0.0.1", "module": "0.0.1"},
 
-    "authors": {
-        "main": ["frc3nd"],
-        "contributors": []
+    "people": {
+        "authors": ["frc3nd"]
     },
 
     "license": "inherit",
 
-    "support": {
-        "distributions": ["cachyos"],
-        "families": ["arch"],
-        "window_managers": {
-            "x11": [],
-            "wayland": ["driftwm"]
-        }
+    "compatibility": {
+        "distro_family": ["arch"],
+        "wm": ["driftwm"],
+        "architecture": []
     },
 
     "main": "./main",
@@ -37,7 +33,20 @@
         "theme": {}
     },
 
-    "resources": {},
+    "resources": {
+        "cpu": "",
+        "memory": "",
+        "swap": "",
+        "gpu": "",
+        "vram": "",
+        "disk": "",
+        "disk_read": "",
+        "disk_write": "",
+        "network_rx": "",
+        "network_tx": "",
+        "tasks": "",
+        "file_descriptors": ""
+    },
 
     "permissions": []
 }

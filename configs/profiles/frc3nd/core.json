@@ -1,0 +1,17 @@
+{
+    "profile": "",
+    "theme": "frc3nd.default",
+    "paths": {
+        "modules": [""],
+        "configs": [""]
+    },
+    "debounce": 100,
+    "modules": {
+        "frc3nd.dependency-provider": {
+            "enable": false
+        },
+        "frc3nd.example-module": {
+            "enable": false
+        }
+    }
+}

@@ -3,7 +3,7 @@
 # meow-de Provider
 
 > [!WARNING]
-> This is draft documentation for the provider module.
+> This is draft documentation for the provider module. all module code - ai slop
 
 An independent dependency management module for meow-de.
 
