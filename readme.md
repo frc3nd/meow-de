@@ -1,5 +1,3 @@
-> disclaimer: ai slop. this content was generated entirely by artificial intelligence and is not considered reviewed or approved by the developer until this notice is removed.
-
 <div align="center">
   <!-- <pre>
                                           █▄      
@@ -29,13 +27,31 @@ meow-de does not impose a specific desktop environment, window manager, appearan
 
 ## Compatibility
 
-| Category | Name |
+### Distributions
+
+| Name | Status |
 | --- | --- |
-| Distribution | Arch Linux, Omarchy |
-| Distribution family | Arch Linux |
-| Desktop environment | — |
-| Window manager | driftwm, Hyprland |
-| Architecture | `x86_64` |
+| CachyOS | Supported |
+| Omarchy | Supported |
+
+### Distribution families
+
+| Name | Status |
+| --- | --- |
+| Arch | Not verified across the family |
+
+### Window managers
+
+| Name | Status |
+| --- | --- |
+| driftwm | Supported |
+| Hyprland | Supported |
+
+### Architectures
+
+| Name | Status |
+| --- | --- |
+| `x86_64` | Not verified |
 
 ## Philosophy
 
