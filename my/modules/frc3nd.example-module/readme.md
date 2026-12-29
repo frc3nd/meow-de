@@ -2,9 +2,6 @@
 
 # module.json
 
-> [!WARNING]
-> This is draft documentation for the module manifest.
-
 `module.json`, also called the module manifest, describes the module and tells the core how it should run.
 
 When the core finds this file in a subdirectory of `modules/`, it renames the containing directory to match the `id` in the manifest. That directory then becomes the module's working directory.
