@@ -1,56 +1,25 @@
 {
+
     "id": "frc3nd.example-module",
-    "name": "Example",
-    "description": "Simple example module.",
-
     "version": {"core": "0.0.1", "module": "0.0.1"},
-
-    "people": {
-        "authors": ["frc3nd"],
-        "maintainers": ["frc3nd", "yonomie"]
-    },
-
-    "license": "inherit",
-
-    "compatibility": {
-        "distro_family": ["arch"],
-        "wm": ["driftwm"]
-    },
-
     "main": "./main",
-
-    "dependencies": {
-        "modules": {
-            "required": [],
-            "optional": [],
-            "conflicts": []
-        },
-        "packages": []
-    },
-
     "config": {
         "profile": {},
         "theme": {}
     },
-
-    "resources": {
-
-        "cpu": "",
-        "memory": "",
-        "swap": "",
-        "gpu": "",
-        "vram": "",
-        "disk": "",
-        "disk_read": "",
-        "disk_write": "",
-        "network_rx": "",
-        "network_tx": "",
-        "tasks": "",
-        "file_descriptors": ""
-    },
-
     "access": {
         "permissions": [],
         "subscriptions": []
-    }
+    },
+
+    "name": "Example",
+    "description": "Simple example module.",
+
+    "people": {
+        "authors": ["frc3nd"],
+        "maintainers": ["frc3nd"]
+    },
+    "license": "inherit",
+
+    "some_parameter": "some_value"
 }

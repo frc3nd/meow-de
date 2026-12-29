@@ -1,28 +1,30 @@
+# Empty module card
+
+## Verbose
+
 ```json
 {
     "id": "",
+    "version": {"core": "", "module": ""},
+    "main": "",
+    "config": {
+        "profile": {},
+        "theme": {}
+    },
+    "access": {
+        "permissions": [],
+        "subscriptions": []
+    },
+
     "name": "",
     "description": "",
-
-    "version": {"core": "", "module": ""},
 
     "people": {
         "authors": [],
         "maintainers": [],
         "contributors": []
     },
-
     "license": "",
-
-    "compatibility": {
-        "distro": [],
-        "distro_family": [],
-        "de": [],
-        "wm": [],
-        "architecture": []
-    },
-
-    "main": "",
 
     "dependencies": {
         "modules": {
@@ -33,9 +35,12 @@
         "packages": []
     },
 
-    "config": {
-        "profile": {},
-        "theme": {}
+    "compatibility": {
+        "distro": [],
+        "distro_family": [],
+        "de": [],
+        "wm": [],
+        "architecture": []
     },
 
     "resources": {
@@ -53,9 +58,28 @@
         "file_descriptors": ""
     },
 
-    "access": {
-        "permissions": [],
-        "subscriptions": []
-    }
+    "parameter": "value"
+
+}
+```
+
+## Compact
+
+```json
+{
+    "id": "",
+    "ver": {"core": "", "modl": ""},
+    "main": "",
+    "conf": {
+        "prfl": {},
+        "them": {}
+    },
+    "accs": {
+    "perm": [],
+    "subs": []
+    },
+
+    "name": "",
+    "desc": ""
 }
 ```

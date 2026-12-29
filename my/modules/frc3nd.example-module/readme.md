@@ -27,59 +27,77 @@ The example below describes the supported fields, their possible values, and wha
 
 ```jsonc
 {
-    "id": "",                                       // Unique module ID in the form <namespace>.<module-name>.
-    "name": "",                                     // Human-readable module name.
-    "description": "",                              // What the module does.
+    // CORE
+    // Parameters supported by the core.
+    // The config and access sections are optional.
 
-    "version": {"core": "", "module": ""},          // Core and module versions. The core version identifies which version of meow-de the module is compatible with.
+    "id": "",                                           // Unique module identifier
+    "version": {"core": "", "module": ""},              // Compatible core version, module version
+    "main": "",                                         // Module entry point
+    "config": {                                         // Module configuration directory. May be absent.
+        "profile": {},                                  // Module configuration
+        "theme": {}                                     // Module appearance configuration
+    },
+    "access": {                                         // Module access. May be absent
+        "permissions": [],                              // Requested core permissions
+        "subscriptions": []                             // Subscriptions to core events
+    },
+ 
+
+    // METADATA
+    // Optional parameters supported by the core
+    // for displaying module information in the TUI.
+
+    "name": "",
+    "description": "",
+
+ 
+    // CUSTOM
+    // Arbitrary developer-defined parameters.
+    // The core does not interpret, validate, or manage
+    // their semantics, but provides access to their values.
+    // The following parameters are examples, not requirements.
+
+    "license": "",
 
     "people": {
-        "authors": [],                              // Module authors.
-        "maintainers": [],                          // People responsible for maintaining and developing the module.
-        "contributors": []                          // People who have contributed to the module.
+        "authors": [],
+        "maintainers": [],
+        "contributors": []
     },
-
-    "license": "",                                  // License. Example values: "none", "inherit", "MPL-2.0", or "<path_to_file>".
-
-    "compatibility": {                              // Entries within each list are alternatives (OR).
-        "distro": [],                               // Linux distributions. Not necessary when supported by the entire family (OR)
-        "distro_family": [],                        // Distribution families. (OR)
-        "de": [],                                   // Desktop environments. (OR)
-        "wm": [],                                   // Window managers. (OR)
-        "architecture": []                          // CPU architectures for binaries. (OR)
-    },
-
-    "main": "",                                     // Main executable or script managed by the core.
 
     "dependencies": {
         "modules": {
-            "required": [],                         // Required module IDs (AND). Use a nested array such as ["<req1>", "<req2>"] to list alternatives (OR).
-            "optional": [],                         // Optional module IDs (OR).
-            "conflicts": []                         // Module IDs that conflict with this module (OR).
+            "required": [],
+            "optional": [],
+            "conflicts": []
         },
-        "packages": []                              // System package dependencies. Users can install them through a provider or follow a package-manager-specific
-    },                                              //     installation file supplied by the author. Nested lists can provide alternatives (OR) or specify names for 
-                                                    //     different package managers.
-    "config": {                                     // meow-de configuration.
-        "profile": {},                              // Profile settings that define the environment.
-        "theme": {}                                 // Theme settings that define its appearance.
+        "packages": []
     },
 
-    "resources": {                                  // Optional limits. The core can terminate modules that repeatedly consume excessive resources.
-        "cpu": "",                                  // CPU usage (% of one logical CPU).
-        "memory": "",                               // RAM usage (MiB).
-        "swap": "",                                 // Swap usage (MiB).
-        "gpu": "",                                  // GPU usage (%).
-        "vram": "",                                 // Video memory usage (MiB).
-        "disk": "",                                 // Disk space usage (MiB).
-        "disk_read": "",                            // Disk read throughput (MiB/s).
-        "disk_write": "",                           // Disk write throughput (MiB/s).
-        "network_rx": "",                           // Incoming network throughput (KiB/s).
-        "network_tx": "",                           // Outgoing network throughput (KiB/s).
-        "tasks": "",                                // Number of processes and threads.
-        "file_descriptors": ""                      // Number of open file descriptors per process.
+    "compatibility": {
+        "distro": [],
+        "distro_family": [],
+        "de": [],
+        "wm": [],
+        "architecture": []
     },
 
-    "permissions": []                               // Permissions.
+    "resources": {
+        "cpu": "",
+        "memory": "",
+        "swap": "",
+        "gpu": "",
+        "vram": "",
+        "disk": "",
+        "disk_read": "",
+        "disk_write": "",
+        "network_rx": "",
+        "network_tx": "",
+        "tasks": "",
+        "file_descriptors": ""
+    },
+
+    "parameter": "value"
 }
 ```
