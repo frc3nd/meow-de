@@ -5,8 +5,10 @@ use notify::{
     event::{AccessKind, AccessMode, CreateKind, RemoveKind},
 };
 use std::{
+    ffi::CString,
     fs,
     io::{self, Write},
+    os::unix::ffi::OsStrExt,
     os::unix::fs::MetadataExt,
     path::{Path, PathBuf},
     sync::Arc,
@@ -63,7 +65,7 @@ impl Watcher {
                     EventKind::Access(_) => (),
                     _ => handler(event),
                 },
-                Err(error) => logr::log(format_args!("watch: {error}")),
+                Err(_) => logr::log(),
             },
             Config::default().with_follow_symlinks(false),
         )
@@ -123,13 +125,34 @@ impl Watcher {
     }
 }
 
+pub(super) fn rename_new(from: &Path, to: &Path) -> io::Result<()> {
+    let from = CString::new(from.as_os_str().as_bytes())?;
+    let to = CString::new(to.as_os_str().as_bytes())?;
+    // SAFETY: both paths are live, nul-terminated strings. RENAME_NOREPLACE
+    // protects even an empty target created concurrently.
+    let result = unsafe {
+        libc::renameat2(
+            libc::AT_FDCWD,
+            from.as_ptr(),
+            libc::AT_FDCWD,
+            to.as_ptr(),
+            libc::RENAME_NOREPLACE,
+        )
+    };
+    if result == 0 {
+        Ok(())
+    } else {
+        Err(io::Error::last_os_error())
+    }
+}
+
 pub fn ensure_dir(path: &Path) -> io::Result<()> {
     if path.is_dir() {
         return Ok(());
     }
     fs::create_dir_all(path)
         .map_err(|error| io::Error::new(error.kind(), format!("{}: {error}", path.display())))?;
-    logr::log(format_args!("created {}", path.display()));
+    logr::log();
     Ok(())
 }
 
