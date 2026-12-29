@@ -53,6 +53,9 @@
         "file_descriptors": ""
     },
 
-    "permissions": []
+    "access": {
+        "permissions": [],
+        "subscriptions": []
+    }
 }
 ```
