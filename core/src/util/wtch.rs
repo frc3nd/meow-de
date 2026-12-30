@@ -34,7 +34,6 @@ struct Root {
 
 impl Root {
     fn check(&mut self, watcher: &mut RecommendedWatcher) -> io::Result<bool> {
-        ensure_dir(&self.path)?;
         let old = self.directory.metadata()?;
         let current = fs::metadata(&self.path)?;
         if (old.dev(), old.ino()) == (current.dev(), current.ino()) {
@@ -65,14 +64,19 @@ impl Watcher {
                     EventKind::Access(_) => (),
                     _ => handler(event),
                 },
-                Err(_) => logr::log(),
+                Err(error) => logr::log(
+                    logr::Level::Error,
+                    "wtch",
+                    "watch.error",
+                    &error.to_string(),
+                    None,
+                ),
             },
             Config::default().with_follow_symlinks(false),
         )
         .map_err(io::Error::other)?;
         let mut roots = Vec::new();
         for path in paths {
-            ensure_dir(path)?;
             let directory = fs::File::open(path)?;
             watcher
                 .watch(path, RecursiveMode::Recursive)
@@ -116,6 +120,9 @@ impl Watcher {
                 }
             }
         }
+        if let Some(error) = failure {
+            return Err(error);
+        }
         for path in &self.required {
             if let Err(error) = ensure_dir(path) {
                 failure.get_or_insert(error);
@@ -152,11 +159,18 @@ pub fn ensure_dir(path: &Path) -> io::Result<()> {
     }
     fs::create_dir_all(path)
         .map_err(|error| io::Error::new(error.kind(), format!("{}: {error}", path.display())))?;
-    logr::log();
     Ok(())
 }
 
 pub(super) fn replace_file(path: &Path, contents: &[u8]) -> io::Result<()> {
+    replace_checked(path, contents, || Ok(()))
+}
+
+pub(super) fn replace_checked(
+    path: &Path,
+    contents: &[u8],
+    check: impl FnOnce() -> io::Result<()>,
+) -> io::Result<()> {
     let tmp = path.with_extension(format!("json.{}.tmp", std::process::id()));
     let mut output = fs::File::create_new(&tmp)?;
     let result = (|| {
@@ -164,7 +178,10 @@ pub(super) fn replace_file(path: &Path, contents: &[u8]) -> io::Result<()> {
             output.set_permissions(metadata.permissions())?;
         }
         output.write_all(contents)?;
-        fs::rename(&tmp, path)
+        output.sync_all()?;
+        check()?;
+        fs::rename(&tmp, path)?;
+        fs::File::open(path.parent().unwrap())?.sync_all()
     })();
     if result.is_err() {
         let _ = fs::remove_file(tmp);
@@ -198,6 +215,7 @@ mod tests {
         let modules = base.join("modules");
         let logs = base.join("logs");
         fs::create_dir_all(modules.join("nested")).unwrap();
+        fs::create_dir(&logs).unwrap();
         let mut watcher = Watcher::default();
         let (tx, rx) = mpsc::channel();
         for root in [&modules, &logs] {
@@ -229,6 +247,9 @@ mod tests {
         fs::remove_file(&file).unwrap();
         expect(&file, EventKind::is_remove);
         fs::remove_dir_all(&modules).unwrap();
+        assert!(watcher.check().is_err());
+        assert!(!modules.exists());
+        fs::create_dir(&modules).unwrap();
         watcher.check().unwrap();
         expect(&modules, EventKind::is_remove);
         expect(&modules, EventKind::is_create);

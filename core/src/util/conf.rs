@@ -41,7 +41,7 @@ impl Default for Settings {
 }
 
 pub(super) struct Profile {
-    paths_changed: bool,
+    layers: Vec<(PathBuf, Vec<u8>)>,
     needs_defaults: bool,
     changed: Arc<AtomicBool>,
     file: PathBuf,
@@ -89,16 +89,81 @@ fn available(state: &State) -> io::Result<BTreeMap<String, PathBuf>> {
 
 pub(super) fn working_state() -> io::Result<State> {
     let mut state = State::load()?;
-    if let Some(name) = state.profile()
-        && let Some(dir) = available(&state)?.get(name)
-    {
-        let file = dir.join("core.json");
-        if file.try_exists()? {
-            let settings = parse_settings(&file, &fs::read(&file)?)?;
-            state.extend_paths(&settings.paths)?;
-        }
-    }
+    resolve(&mut state)?;
     Ok(state)
+}
+
+fn overlay(base: &mut Value, value: Value) {
+    if let (Some(target), Value::Object(fields)) = (base.as_object_mut(), &value) {
+        for (key, child) in fields {
+            overlay(target.entry(key).or_insert(Value::Null), child.clone());
+        }
+    } else {
+        *base = value;
+    }
+}
+
+pub(super) struct Resolved {
+    name: String,
+    file: PathBuf,
+    layers: Vec<(PathBuf, Vec<u8>)>,
+    settings: Settings,
+}
+
+pub(super) fn resolve(state: &mut State) -> io::Result<Resolved> {
+    state.reset()?;
+    let (name, dir) = choose_profile(state)?;
+    let mut file = dir.join("core.json");
+    let mut layers = Vec::new();
+    let mut merged = json!({});
+    let mut visited = std::collections::BTreeSet::new();
+    while file.try_exists()? {
+        visited.insert(file.canonicalize()?);
+        let contents = fs::read(&file)?;
+        let mut settings = parse_settings(&file, &contents)?;
+        let mut layer: Value = serde_json::from_slice(&contents)?;
+        if let Some(old) = layer
+            .as_object_mut()
+            .and_then(|map| map.remove("watch_debounce"))
+        {
+            layer["debounce"] = old;
+        }
+        overlay(&mut merged, layer);
+        layers.push((file.clone(), contents));
+        for entries in settings.paths.values_mut() {
+            entries.retain(|p| !p.is_empty());
+        }
+        let previous = state.configs().to_vec();
+        let configs = state.extend_paths(&settings.paths)?;
+        let Some(next) = configs
+            .iter()
+            .map(|root| root.join("profiles").join(&name).join("core.json"))
+            .find(|f| f.is_file())
+        else {
+            break;
+        };
+        if visited.contains(&next.canonicalize()?) {
+            state
+                .warnings
+                .insert(format!("profile path cycle at {}", next.display()));
+            state.restore_configs(previous);
+            break;
+        }
+        file = next;
+    }
+    if state.system(&file) {
+        file = state.configs()[0]
+            .join("profiles")
+            .join(&name)
+            .join("core.json");
+    }
+    let settings = parse_settings(&file, &serde_json::to_vec(&merged)?)?;
+    Ok(Resolved {
+        name,
+        file,
+        layers,
+        settings,
+    })
 }
 
 pub(super) fn choose_profile(state: &State) -> io::Result<(String, PathBuf)> {
@@ -121,15 +186,21 @@ pub(super) fn choose_profile(state: &State) -> io::Result<(String, PathBuf)> {
     Ok((name, dir))
 }
 
-pub(super) fn init(state: &mut State) -> io::Result<(Watcher, Profile)> {
+pub(super) fn init(state: &mut State, resolved: Resolved) -> io::Result<(Watcher, Profile)> {
     let mut watcher = Watcher::default();
-    for root in state.configs() {
+    for root in state.configs().iter().filter(|p| !state.system(p)) {
         watcher.require(&root.join("profiles"))?;
         watcher.require(&root.join("themes"))?;
     }
-    let (name, dir) = choose_profile(state)?;
-    watcher.require(&dir)?;
-    let changed = Arc::new(AtomicBool::new(true));
+    let Resolved {
+        name,
+        file,
+        mut layers,
+        settings,
+    } = resolved;
+    // The user can delete a profile. Only its container is a required directory.
+    ensure_dir(file.parent().unwrap())?;
+    let changed = Arc::new(AtomicBool::new(false));
     let dirty = changed.clone();
     let roots = state.configs().to_vec();
     watcher.listen(state.configs(), move |event| {
@@ -144,31 +215,130 @@ pub(super) fn init(state: &mut State) -> io::Result<(Watcher, Profile)> {
                 })
             })
         {
-            logr::log();
             dirty.store(true, Ordering::Release);
         }
     })?;
-    let mut profile = Profile {
-        paths_changed: false,
+    let contents = match layers.last() {
+        Some((source, bytes)) if source == &file => bytes.clone(),
+        // A system profile is a read-only template. Seed the user's copy once.
+        Some((_, bytes)) => bytes.clone(),
+        None => serde_json::to_vec_pretty(&Settings::default())?,
+    };
+    restore_file(&file, &contents)?;
+    if layers.is_empty() || (layers.len() == 1 && state.system(&layers[0].0)) {
+        layers = vec![(file.clone(), contents.clone())];
+    }
+    let theme_dir = theme_dir(state, &settings.theme)?;
+    let profile = Profile {
+        layers,
         needs_defaults: true,
         changed,
-        file: dir.join("core.json"),
-        contents: serde_json::to_vec_pretty(&Settings::default())?,
-        settings: Settings::default(),
-        theme_dir: None,
+        file,
+        contents,
+        settings,
+        theme_dir,
     };
-    profile.refresh(state)?;
+    if let Some(selected) = state.profile().filter(|selected| *selected != name) {
+        state.warnings.insert(format!(
+            "Profile {selected:?} is unavailable. Switched to {name:?}."
+        ));
+    }
     state.select(&name)?;
     Ok((watcher, profile))
 }
 
 impl Profile {
-    pub(super) fn paths_changed(&self) -> bool {
-        self.paths_changed
+    pub(super) fn enabled(&self, id: &str) -> bool {
+        self.settings.enabled(id)
     }
 
-    pub(super) fn paths_applied(&mut self) {
-        self.paths_changed = false;
+    pub(super) fn theme(&self) -> &str {
+        &self.settings.theme
+    }
+
+    pub(super) fn allows(&self, id: &str, list: &str, key: &str) -> bool {
+        self.settings
+            .modules
+            .get(id)
+            .and_then(|v| v[list].as_array())
+            .is_some_and(|list| list.iter().any(|v| v == key))
+    }
+
+    pub fn toggle(&mut self, id: &str, on: bool) -> io::Result<()> {
+        let mut doc: Value = serde_json::from_slice(&self.contents)?;
+        let mut items = self.settings.modules.clone();
+        let item = items.entry(id).or_insert_with(|| json!({}));
+        if !item.is_object() {
+            return Err(io::Error::other("invalid module settings"));
+        }
+        item["enable"] = json!(on);
+        doc["modules"][id]["enable"] = json!(on);
+        self.write(doc, items)
+    }
+
+    pub(super) fn log(&self) {
+        logr::log(
+            logr::Level::Debug,
+            "conf",
+            "config.load",
+            "Loading core configuration",
+            Some(json!({"path":self.file})),
+        );
+    }
+
+    fn missing(&self) -> bool {
+        !self.file.parent().unwrap().is_dir()
+            || self
+                .layers
+                .iter()
+                .any(|(file, _)| !file.parent().unwrap().is_dir())
+    }
+
+    pub(super) fn reselect(&self, state: &mut State) -> io::Result<Resolved> {
+        let resolved = resolve(state)?;
+        if self.missing() && state.profile() == Some(&resolved.name) {
+            if self.file == resolved.file && !self.file.parent().unwrap().is_dir() {
+                // No replacement exists and we need to recreate the sole default.
+                ensure_dir(self.file.parent().unwrap())?;
+                restore_file(&self.file, &self.contents)?;
+                let restored = resolve(state)?;
+                state.warnings.insert(format!(
+                    "Profile {:?} was removed. Restored the last settings.",
+                    restored.name
+                ));
+                return Ok(restored);
+            }
+            state.warnings.insert(format!(
+                "A directory of profile {:?} disappeared. Using {}.",
+                resolved.name,
+                resolved.file.display()
+            ));
+        }
+        Ok(resolved)
+    }
+
+    pub(super) fn changed(&mut self, state: &State) -> io::Result<bool> {
+        if self.missing() {
+            return Ok(true);
+        }
+        if !self.file.is_file() {
+            restore_file(&self.file, &self.contents)?;
+            self.needs_defaults = true;
+        }
+        if !self.changed.swap(false, Ordering::Acquire) {
+            return Ok(false);
+        }
+        self.needs_defaults = true;
+        for (file, bytes) in &self.layers {
+            if !file.is_file() && !state.system(file) {
+                restore_file(file, bytes)?;
+            }
+        }
+        Ok(true)
+    }
+
+    pub(super) fn matches(&self, resolved: &Resolved) -> bool {
+        self.layers == resolved.layers && self.file == resolved.file
     }
 
     pub(super) fn needs_defaults(&self) -> bool {
@@ -179,41 +349,17 @@ impl Profile {
         Duration::from_millis(self.settings.debounce)
     }
 
-    pub(super) fn refresh(&mut self, state: &State) -> io::Result<()> {
-        let result = if self.changed.swap(false, Ordering::Acquire) || !self.file.is_file() {
-            self.needs_defaults = true;
-            self.read_settings(state)
-        } else {
-            Ok(())
-        };
+    pub(super) fn refresh(&mut self) -> io::Result<()> {
         if let Some(dir) = &self.theme_dir {
             self.needs_defaults |= !dir.is_dir();
             ensure_dir(dir)?;
-        }
-        result
-    }
-
-    fn read_settings(&mut self, state: &State) -> io::Result<()> {
-        let contents = match fs::read(&self.file) {
-            Ok(data) => data,
-            Err(error) if error.kind() == io::ErrorKind::NotFound => {
-                restore_file(&self.file, &self.contents)?;
-                self.contents.clone()
-            }
-            Err(error) => return Err(error),
-        };
-        if self.theme_dir.is_none() || contents != self.contents {
-            let settings = parse_settings(&self.file, &contents)?;
-            self.theme_dir = theme_dir(state.configs(), &settings.theme)?;
-            self.paths_changed |= settings.paths != self.settings.paths;
-            self.settings = settings;
-            self.contents = contents;
         }
         Ok(())
     }
 
     fn register_modules(&mut self, cards: &Cards) -> io::Result<()> {
         let mut modules = self.settings.modules.clone();
+        let mut document: Value = serde_json::from_slice(&self.contents)?;
         let mut changed = false;
         for id in cards.keys() {
             let entry = modules.entry(id).or_insert_with(|| json!({}));
@@ -226,14 +372,17 @@ impl Profile {
                     .and_then(Value::as_bool)
                     .unwrap_or(false);
                 fields.insert("enable".into(), Value::Bool(enable));
+                document["modules"][id]["enable"] = Value::Bool(enable);
                 changed = true;
             }
         }
         if !changed {
             return Ok(());
         }
-        let mut document: Value = serde_json::from_slice(&self.contents)?;
-        document["modules"] = Value::Object(modules.clone());
+        self.write(document, modules)
+    }
+
+    fn write(&mut self, document: Value, modules: Map<String, Value>) -> io::Result<()> {
         let contents = serde_json::to_vec_pretty(&document)?;
         if fs::read(&self.file)? != self.contents {
             self.changed.store(true, Ordering::Release);
@@ -242,6 +391,9 @@ impl Profile {
             ));
         }
         replace_file(&self.file, &contents)?;
+        if let Some((_, bytes)) = self.layers.iter_mut().find(|(file, _)| file == &self.file) {
+            bytes.clone_from(&contents);
+        }
         self.settings.modules = modules;
         self.contents = contents;
         Ok(())
@@ -253,13 +405,11 @@ impl Profile {
         }
         let mut failure = self.register_modules(cards).err();
         for (id, card) in cards {
-            for (dir, section) in [
-                (self.file.parent(), "profile"),
-                (self.theme_dir.as_deref(), "theme"),
+            for (dir, value) in [
+                (self.file.parent(), card.profile()),
+                (self.theme_dir.as_deref(), card.theme()),
             ] {
-                if let (Some(dir), Some(value)) = (dir, card.config.get(section))
-                    && value.is_object()
-                {
+                if let (Some(dir), Some(value)) = (dir, value) {
                     let file = dir.join(format!("{id}.json"));
                     if let Err(error) = write_default(&file, value) {
                         failure.get_or_insert(error);
@@ -269,6 +419,22 @@ impl Profile {
         }
         self.needs_defaults = failure.is_some();
         failure.map_or(Ok(()), Err)
+    }
+}
+
+impl Resolved {
+    pub fn enabled(&self, id: &str) -> bool {
+        self.settings.enabled(id)
+    }
+}
+
+impl Settings {
+    fn enabled(&self, id: &str) -> bool {
+        self.modules
+            .get(id)
+            .and_then(|v| v.get("enable").or_else(|| v.get("enabled")))
+            .and_then(Value::as_bool)
+            .unwrap_or(false)
     }
 }
 
@@ -285,7 +451,7 @@ fn validate_profile(state: &State, dir: &Path) -> io::Result<()> {
     let file = dir.join("core.json");
     if file.try_exists()? {
         let settings = parse_settings(&file, &fs::read(&file)?)?;
-        theme_dir(state.configs(), &settings.theme)?;
+        theme_dir(state, &settings.theme)?;
     }
     Ok(())
 }
@@ -296,7 +462,7 @@ fn write_clean(dir: &Path, cards: &Cards) -> io::Result<()> {
         settings
             .modules
             .insert(id.clone(), json!({"enable": false}));
-        if let Some(value) = card.config.get("profile").filter(|v| v.is_object()) {
+        if let Some(value) = card.profile() {
             write_default(&dir.join(format!("{id}.json")), value)?;
         }
     }
@@ -310,7 +476,8 @@ fn write_default(file: &Path, value: &serde_json::Value) -> io::Result<()> {
     Ok(())
 }
 
-fn theme_dir(roots: &[PathBuf], name: &str) -> io::Result<Option<PathBuf>> {
+fn theme_dir(state: &State, name: &str) -> io::Result<Option<PathBuf>> {
+    let roots = state.configs();
     if name.is_empty() {
         return Ok(None);
     }
@@ -321,7 +488,7 @@ fn theme_dir(roots: &[PathBuf], name: &str) -> io::Result<Option<PathBuf>> {
     let dir = roots
         .iter()
         .map(|root| root.join("themes").join(name))
-        .find(|dir| dir.is_dir())
+        .find(|dir| !state.system(dir) && dir.is_dir())
         .unwrap_or_else(|| roots[0].join("themes").join(name));
     Ok(Some(dir))
 }
@@ -401,7 +568,7 @@ fn copy_dir(src: &Path, dst: &Path) -> io::Result<()> {
 
 pub(super) fn archives(state: &State, cards: &Cards) -> io::Result<BTreeMap<String, Vec<PathBuf>>> {
     let mut archived = BTreeMap::<String, Vec<PathBuf>>::new();
-    for root in state.configs() {
+    for root in state.configs().iter().filter(|p| !state.system(p)) {
         for kind in ["profiles", "themes"] {
             let parent = root.join(kind);
             if !parent.try_exists()? || parent.is_symlink() {

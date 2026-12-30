@@ -1,0 +1,28 @@
+{
+  "clean": true,
+  "frc3nd.dependency-provider": {
+    "path": "/home/sex/work/meow-de/my/modules/frc3nd.dependency-provider",
+    "pid": null,
+    "status": "inactive"
+  },
+  "frc3nd.example-module": {
+    "path": "/home/sex/work/meow-de/my/modules/frc3nd.example-module",
+    "pid": null,
+    "status": "inactive"
+  },
+  "paths": {
+    "configs": [
+      "./my/configs",
+      "default"
+    ],
+    "logs": [
+      "./my/logs",
+      "default"
+    ],
+    "modules": [
+      "./my/modules",
+      "default"
+    ]
+  },
+  "profile": "frc3nd"
+}

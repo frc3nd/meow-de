@@ -35,11 +35,18 @@ pub fn run() -> io::Result<()> {
         if !io::stdin().is_terminal() {
             return Ok(());
         }
-        println!("Enter: refresh | yes ID / no ID: answer | q: quit");
+        println!("start / stop: core | Enter: refresh | yes ID / no ID: answer | q: quit");
         let mut line = String::new();
         if io::stdin().read_line(&mut line)? == 0 || line.trim() == "q" {
             return Ok(());
         }
-        reply(&line)?;
+        let result = match line.trim() {
+            "start" => core::start_background(),
+            "stop" => core::stop(false),
+            _ => reply(&line),
+        };
+        if let Err(error) = result {
+            eprintln!("meow-de: {error}");
+        }
     }
 }
