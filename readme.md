@@ -1,5 +1,3 @@
-> disclaimer: ai slop. this content was generated entirely by artificial intelligence and is not considered reviewed or approved by the developer until this notice is removed.
-
 # meow-de
 
 **Development is on hold indefinitely due to difficulties in my personal life.** I’ve collected the [architecture decisions and project notes in `.notes/`](.notes/readme.md) for anyone who wants to understand the project or pick it up later.
